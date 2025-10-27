@@ -1,0 +1,243 @@
+{
+  "info": {
+    "name": "Seguradora API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "seguradora-api-collection",
+    "description": "Coleção para teste da API da Seguradora",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Criar Ap\u00f3lice",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"apolice\": {\n    \"numero\": \"12345\",\n    \"data_emissao\": \"2025-10-20\",\n    \"inicio_vigencia\": \"2025-10-21\",\n    \"fim_vigencia\": \"2026-10-21\",\n    \"importancia_segurada\": 100000\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/apolices",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "apolices"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let data = pm.response.json();",
+              "pm.environment.set('apolice_id', data.id);",
+              "pm.test('Ap\u00f3lice criada com sucesso', function () {",
+              "  pm.expect(pm.response.code).to.equal(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar Ap\u00f3lice",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/apolices/{{apolice_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "apolices",
+            "{{apolice_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Criar Endosso - Aumento IS",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"endosso\": {\n    \"tipo\": \"aumento_is\",\n    \"importancia_segurada\": 120000\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/apolices/{{apolice_id}}/endossos",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "apolices",
+            "{{apolice_id}}",
+            "endossos"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "let data = pm.response.json();",
+              "pm.environment.set('endosso_id', data.id);",
+              "pm.test('Endosso de aumento criado', function () {",
+              "  pm.expect(pm.response.code).to.equal(201);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Criar Endosso - Redu\u00e7\u00e3o IS",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"endosso\": {\n    \"tipo\": \"reducao_is\",\n    \"importancia_segurada\": 80000\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/apolices/{{apolice_id}}/endossos",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "apolices",
+            "{{apolice_id}}",
+            "endossos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Criar Endosso - Altera\u00e7\u00e3o Vig\u00eancia",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"endosso\": {\n    \"tipo\": \"alteracao_vigencia\",\n    \"fim_vigencia\": \"2027-10-21\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/apolices/{{apolice_id}}/endossos",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "apolices",
+            "{{apolice_id}}",
+            "endossos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Criar Endosso - Aumento + Altera\u00e7\u00e3o",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"endosso\": {\n    \"tipo\": \"aumento_is_alteracao_vigencia\",\n    \"importancia_segurada\": 150000,\n    \"fim_vigencia\": \"2027-12-31\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/apolices/{{apolice_id}}/endossos",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "apolices",
+            "{{apolice_id}}",
+            "endossos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cancelar Endosso Atual",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/apolices/{{apolice_id}}/endossos/{{endosso_id}}/cancelar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "apolices",
+            "{{apolice_id}}",
+            "endossos",
+            "{{endosso_id}}",
+            "cancelar"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cancelar Ap\u00f3lice",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/apolices/{{apolice_id}}/cancelar",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "apolices",
+            "{{apolice_id}}",
+            "cancelar"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Consultar Endossos da Ap\u00f3lice",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/apolices/{{apolice_id}}/endossos",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "apolices",
+            "{{apolice_id}}",
+            "endossos"
+          ]
+        }
+      }
+    }
+  ]
+}

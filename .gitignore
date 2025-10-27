@@ -1,0 +1,29 @@
+# Ignore bundler config
+/.bundle
+
+# Ignore logs and temp files.
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+# Ignore storage (uploaded files)
+ /storage/*
+ !/storage/.keep
+
+# Ignore master key and credentials
+/config/master.key
+/config/credentials.yml.enc
+
+# Ignore node modules and Yarn cache
+/node_modules/
+/yarn-error.log
+
+# Ignore Docker artifacts
+/.env
+/docker-compose.override.yml
+*.pid
+*.sock
+
+# Ignore system files
+.DS_Store

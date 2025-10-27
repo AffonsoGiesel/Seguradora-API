@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  apolice: one
+  data_emissao: 2025-10-23
+  tipo: MyString
+  importancia_segurada: 9.99
+  fim_vigencia: 2025-10-23
+  endosso_cancelado_id: 1
+
+two:
+  apolice: two
+  data_emissao: 2025-10-23
+  tipo: MyString
+  importancia_segurada: 9.99
+  fim_vigencia: 2025-10-23
+  endosso_cancelado_id: 1
